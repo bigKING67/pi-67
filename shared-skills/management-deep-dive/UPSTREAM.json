@@ -1,7 +1,7 @@
 {
   "schema": "pi67.ai-berkshire-skill-provenance.v1",
   "repository": "https://github.com/xbtlin/ai-berkshire",
-  "source_commit": "bf216491b6c58054457ff8b8b1b43d2085225e58",
+  "source_commit": "2fe0a6557c8a380a61fdf325a337998eb0187a65",
   "source_path": "codex-skills/management-deep-dive/SKILL.md",
   "pack": "ai-berkshire-investment-suite"
 }

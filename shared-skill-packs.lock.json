@@ -3,95 +3,99 @@
   "packs": [
     {
       "name": "ai-berkshire-investment-suite",
-      "version": "1.0.0",
-      "upstream": "",
-      "source_commit": "bf216491b6c58054457ff8b8b1b43d2085225e58",
-      "manifest_sha256": "22a1b37ffb84f4bd4652c25e934234ebeff339d7fbdbe2d09a5002923ae89b1e",
-      "bundle_sha256": "974362299c10ca39057c1b49ca08eec3d35a37564059927a40fe3e5061a3b613",
+      "version": "1.1.0",
+      "upstream": "https://github.com/xbtlin/ai-berkshire",
+      "source_commit": "2fe0a6557c8a380a61fdf325a337998eb0187a65",
+      "manifest_sha256": "1371ad06ed81d7548ba2c6e7018c3f141a96fc068f725457927975c3cb33a2ac",
+      "bundle_sha256": "a267c520e4f172bdce99bc6dad8bd1e4ddc0e3d2729a6f5ef89844b0a73567fc",
       "skills": [
         {
           "name": "bottleneck-hunter",
-          "sha256": "32313880310a021679ba546e2ba7d5425315f92c9784421f7fa8cdd35c4a00fe"
+          "sha256": "d86eb299f0c1eb4e190c3f7834a58cee4fd2370965c33701857c5590378c787b"
         },
         {
           "name": "deep-company-series",
-          "sha256": "c49a12239a2b70a73200870091d58a3ade98d48895f9e24c7278367b5d3400ca"
+          "sha256": "375f77a3f144988e0eccf075ff74099c83125f357aa33c8cd068d5469fee8c4f"
         },
         {
           "name": "dyp-ask",
-          "sha256": "c1db3c6b9b89aa50d17546089b3a8ad6c4d298b5bf3a654400a697e22bf86f83"
+          "sha256": "a2059b248f1e01d5ba4be3859767eeca7151d648cc54bb4666a0dba3b07a09a9"
         },
         {
           "name": "earnings-review",
-          "sha256": "969df99ae03b461d9c825cf287e6ae8c625f316b65a4232bb2a0a163da6227a0"
+          "sha256": "fa0af42071fdd2490d4fbd8b4c70f5d47295a432d12f10288e035d670e0014fe"
         },
         {
           "name": "earnings-team",
-          "sha256": "ac997f2a936507466ea9e4091132aab77bb4c6bdd5ee6fcf8aae299ec78171c0"
+          "sha256": "355b54b29eaf6d474b92c9e2b6c474f1e2da7cef280ff14dd04eb734f328eb43"
+        },
+        {
+          "name": "era-alpha",
+          "sha256": "fe7590b3893b9b9f595a7e6defbba091abca44f78882fb8789ff0eb34742ff6d"
         },
         {
           "name": "financial-data",
-          "sha256": "55782d50acbf48798c13011ddd140ff48a7530f0a887986931ce416750a0d9f2"
+          "sha256": "c062e421c94f1ccdcf425feae70666e3437cc7edb693147846a9e9752dbdee65"
         },
         {
           "name": "income-investment",
-          "sha256": "90adf3dda945dbbd4f13e4930d97c5268cb25bbe0caf6b45fb3d522e30cb901b"
+          "sha256": "ef28e16e2628ddf93ec57aec941794e62db773ecf379f9140bcdf6572c0a8daa"
         },
         {
           "name": "industry-funnel",
-          "sha256": "3a902e30a3b7d3f3b27c78aac164b7516ac25c1dcad8ff582301a1ef0a7a117e"
+          "sha256": "20327ad6f00c0e4977eacf216536958259befbe5ad711e013a94aa9620fb6ef5"
         },
         {
           "name": "industry-research",
-          "sha256": "6a3d6199bf4c8e8a01cb1053a5f9548780a93df8b986100dddfd00461172073d"
+          "sha256": "689d8a0a5f63c6b3515073d5beb34327c3540c07deb3745e8942f60b62fa677c"
         },
         {
           "name": "investment-checklist",
-          "sha256": "8414c8cf33e1144b953cf561536cb33e65fb144d190b47021543263a38d09397"
+          "sha256": "5de79ebd02ab854efd21bf8d7e0c28b2618079cca41e96beaffd8c2da3d199cf"
         },
         {
           "name": "investment-memo-craft",
-          "sha256": "b5e8b754421f328a5bd1190f10619fba58ba495099c27da561a95dec8442e3b4"
+          "sha256": "aea55db6b3d5b347a5169f2d133e71697bf7dfe15af426715dcf7df21d22b89a"
         },
         {
           "name": "investment-research",
-          "sha256": "24937a08529d7f59234963c8e3cdb9ac63bdf6031852bcc0a9e2ec23962e61cc"
+          "sha256": "3c337945970a759aadaa4c4ed335e3ee668a57234ecce915a2475605c0e87326"
         },
         {
           "name": "investment-team",
-          "sha256": "30ad31bfd10101516eaddc6a0a307b9f9efc982987584157b22cce6db71dcec9"
+          "sha256": "e05b87d474e8c991fa21957f3254588f1b26a5bc3a2f413a16cb28f0e7a53d65"
         },
         {
           "name": "management-deep-dive",
-          "sha256": "fc7dd166da9c1ab6785b934d8169a053f4364cd93d816504789297b19adf7c5e"
+          "sha256": "42eb65e75e021550d79db85c1df90eb4aa83b5b836a4f13d1b360a488d6bc1b3"
         },
         {
           "name": "news-pulse",
-          "sha256": "db6ef2f19b9d3656f72a4d6f92ba7ab06534489eb3fcf3c4adbe6bd5b11113a1"
+          "sha256": "f2d6e750537955b54df4908d91b2a0b44f4f0382601618c504b8962795d065ee"
         },
         {
           "name": "portfolio-review",
-          "sha256": "0c7b6dd5134659b44fa49450bcc0aed2b3b009177f5e9fa859970f9a8591c6a6"
+          "sha256": "20f944a30d7266675d27d466ec8c5084ab007dd2b240c4800478ead414b2e535"
         },
         {
           "name": "private-company-research",
-          "sha256": "073c807a83371b124756e2a41026673f125af1bc2e4566233600217ea671455e"
+          "sha256": "f69b291c87f80239ba29c3fd1f6ebbcddb8aced9ef66c0de1c0e2275b4a9ceda"
         },
         {
           "name": "quality-screen",
-          "sha256": "3925c59e446a80af3c353b1dc8f1bd24f56713b4b7cdd7307c5b0becdc263fe2"
+          "sha256": "d9a8d0116e0322f53f9ec650094fef4eae40670d9915027a45c1fddc4d999a11"
         },
         {
           "name": "thesis-drift",
-          "sha256": "27764d1a5aa81e45396190ad2cda4ffb56f77895c400a9ea2c8ee6beb55f1081"
+          "sha256": "ed1f378553891dc0a030c1a0e312aa4bcede969a8e608e9d6cc5a5ea772ff08c"
         },
         {
           "name": "thesis-tracker",
-          "sha256": "6d1595f865436138a57459d58c7e3bd52e13e496d43a07e169d24d5c15243790"
+          "sha256": "a4e7732b25c3f603ab58045ec2c831821bb925a6d92e6a9f2f5eeb338ff38722"
         },
         {
           "name": "wechat-article",
-          "sha256": "49f92da8e3681b76d2250d93f3168e93fc1c24b1ff38e407e1a746cc9933a376"
+          "sha256": "76b05ecfaccead607d40aa6e947776f3825bcc798ac9391144c254f43903e17e"
         }
       ]
     },
