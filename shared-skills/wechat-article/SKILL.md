@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `c63a75d352ebd8b3ada39c8a79a1b664f89d44a4`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
