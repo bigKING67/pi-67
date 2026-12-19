@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `308c6f3b132df55af422e42773b17338ecc02726`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
@@ -20,7 +20,9 @@ This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457
 
 对 $ARGUMENTS 进行团队化财报精读分析。四位大师并行解读财报，编辑润色成文，读者评审把关质量，最终产出可直接发布的公众号文章。
 
-**支持输入格式**：`公司名 季度`，例如：`腾讯 2025Q4`、`PDD 2025年报`、`美团 最新`
+**支持输入格式**：`公司名 季度`，例如：`腾讯 {YYYY}Q{N}`、`PDD {YYYY}年报`、`美团 最新`
+
+**确定"最近一期"**：先运行 `date` 确认当日日期，按 `financial-data` Skill「最新财报期数与业绩预告规范」推算最新应已披露的财季；A 股同步检索业绩预告/快报，数据源未更新时标注「数据源尚未更新至 {期数}」。
 
 ## 设计理念
 
@@ -124,10 +126,11 @@ This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457
    - 收入、毛利、经营利润、净利润——GAAP和Non-GAAP都要
    - GAAP vs Non-GAAP差异：差了多少、差在哪里、差距扩大还是缩小
    - 关键数据至少两个来源交叉验证
+   - 运行前统一两来源的币种和单位，将 `{值1}`、`{值2}` 替换为实际数值，`{单位}` 替换为对应单位。
 
    ```bash
    python3 scripts/financial_rigor.py cross-validate \
-     --metric "revenue" --values {值1} {值2} --sources "来源1" "来源2"
+     --field "revenue" --values '{"来源1": {值1}, "来源2": {值2}}' --unit "{单位}"
    ```
 
 2. **现金流分析（最重要）**

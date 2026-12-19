@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `308c6f3b132df55af422e42773b17338ecc02726`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
@@ -77,6 +77,15 @@ This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457
 - [ ] **买入论文还完整吗？**
 
 **段永平**："如果你不想持有一只股票10年，那就一天也不要持有。"
+
+#### 没有买入论文时的处理
+
+如果某个持仓在 `reports/` 下找不到 `{公司名}-thesis.md`，用户也说不清当初的买入理由（例如跟风买入）：
+
+1. **如实填写，不替用户补理由**：「买入逻辑是否变化」填 `无买入论文`，「论文健康度」填 `N/A（无基线）`，「买入论文还完整吗」答 `无论文可对照`。没有论文本身就是一条风险，要写进该持仓的体检结论。
+2. **改用另外两个问题判断**：这类持仓的仓位建议只看「今天空仓，还会在当前价格买入吗」和第四步的机会成本排序，不引用不存在的论文。
+3. **建议补建论文**：在调仓建议里列出「待建论文」清单，建议用 `/thesis-tracker {公司名} 建立论文` 补建。如果连 thesis-tracker 的 5 句话都写不出来，说明这只股票不在能力圈内，按框架应考虑减仓或清仓，而不是硬凑一份论文。
+4. **写进组合文件**：第七步保存时，把这些持仓标为「待建论文」。下次审视先检查论文是否已补建；补建后，从下一次审视开始按论文对照。
 
 ### 第四步：组合层面分析
 

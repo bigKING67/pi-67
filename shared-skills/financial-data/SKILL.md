@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `308c6f3b132df55af422e42773b17338ecc02726`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
@@ -132,6 +132,22 @@ python3 scripts/twstock_data.py search 台積        # 搜索股票代码（注�
 1. **未上市公司**（米哈游、莉莉丝等）：只有一手数据来源时，数据前标记 `[估计]`，不执行交叉验证
 2. **季度数据 vs 年度数据**：优先使用年度数据做交叉验证，季度数据部分来源可能有滞后
 3. **原始财报优先**：若两个来源均与原始财报（10-K/年报PDF）不符，以原始财报为准，标记来源错误
+
+---
+
+## 最新财报期数与业绩预告规范
+
+1. **动态确认日期基准**：每次取数前先运行 `date` 确认当日日期，结合对应市场披露节奏推算最新应已披露的完整财季或年报，禁止凭模型训练记忆假设“最新”期数，并在报告开头标明数据截止日。
+2. **同步检查业绩预告与快报**：A 股标的除正式定期报告外，必须同步检索最新的**业绩预告**与**业绩快报**（通常早于正式财报披露）；港美股同步检索公司已发布的初步业绩公告或管理层最新指引。
+3. **滞后数据源标注**：若第三方数据网站尚未更新至最新已披露财季，优先查阅交易所或公司 IR 原始公告；若确实无法获取，统一标注「数据源尚未更新至 {期数}」，禁止用推测或旧期数冒充最新。
+
+---
+
+## 币种一致性与换算规范
+
+1. **保留原生披露币种**：默认沿用公司财报与交易市场的原生币种（人民币/港币/美元/新台币/日元等），不强行将所有非人民币金额统一换算为美元，避免引入额外汇率失真。
+2. **同域单一币种**：**同一张表、同一段估值分析、同一组价格区间内只能使用一种币种口径**，严禁多种货币混排。
+3. **跨币种换算必注口径**：凡涉及换算值（如港股人民币财报对应港币股价、ADR 与本土原股对照），必须在表头或脚注写明汇率基准日、采用汇率及 ADR 换算比例。
 
 ---
 
