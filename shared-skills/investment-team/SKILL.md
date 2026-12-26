@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `3c235f27a3aa2c4b4afa77587130157a333fc74e`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
@@ -49,6 +49,21 @@ This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457
 
 将评级结果告知每个Agent，影响其研究方式。
 
+### 第一步¾：WebSearch 权限预检（关键 · 避免 Agent 静默退化）
+
+在创建团队、启动任何后台 Agent **之前**，必须先确认 WebSearch 权限已放行。
+
+**为什么必须预检**：本 skill 用 `run_in_background: true` 启动 4 个后台子 Agent，而**后台 Agent 无法向用户弹出交互式权限确认**。若 `WebSearch` 未在 `.claude/settings.local.json` 的 `permissions.allow` 白名单中，子 Agent 的联网搜索会被**静默拦截**，导致其退化为仅凭训练知识（有知识截止日期）作答，却仍按框架输出一份"看起来完整、实则未联网"的伪研究——这是本 skill 最危险的失败模式（见 issue #58）。
+
+**预检步骤**：
+1. 用 Bash 检查白名单是否含 WebSearch：
+   ```bash
+   grep -l '"WebSearch"' .claude/settings.local.json ~/.claude/settings.local.json 2>/dev/null
+   ```
+2. 若两处都未命中（即未放行）→ **停下来，不要启动 Agent**，提示用户：
+   > ⚠️ 检测到 WebSearch 未在权限白名单中。后台研究 Agent 无法联网，会退化成仅凭训练知识作答。请先在 `.claude/settings.local.json` 的 `permissions.allow` 加入 `"WebSearch"`（或运行 `/permissions` 勾选），再重跑本命令。
+3. 命中 → 正常继续。
+
 ### 第二步：创建团队
 
 使用 TeamCreate 创建团队：
@@ -77,20 +92,21 @@ This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457
   2. 盈利能力指标：ROE、ROA、毛利率、经营利润率
   3. 现金流分析：经营性现金流、自由现金流、资本开支
   4. 资产负债表健康度：现金储备、负债率、流动性
-  5. 估值分析：PE/PS/PB/EV等，与历史及同业对比
-  6. 安全边际评估：内在价值 vs 当前股价
-  7. **金融严谨性验证（必须使用Bash调用工具，禁止心算）**：
+  5. 分行业关键经营与财务指标（按所属行业补充）：制造业看存货周转、产能利用率、在建工程/扩产节奏与 ROIC；金融看净息差、不良率、拨备覆盖率与资本充足率；消费看渠道库存、动销与提价权；互联网/软件看用户留存、获客成本与单位经济效益
+  6. 估值分析：PE/PS/PB/EV等，与历史及同业对比
+  7. 安全边际评估：内在价值 vs 当前股价
+  8. **金融严谨性验证（必须使用Bash调用工具，禁止心算）**：
      - 市值验算：`python3 scripts/financial_rigor.py verify-market-cap --price {价格} --shares {股本} --reported {报告市值} --currency {币种}`
      - 估值验算：`python3 scripts/financial_rigor.py verify-valuation --price {价格} --eps {EPS} --bvps {每股净资产}`
      - 关键数据交叉验证：`python3 scripts/financial_rigor.py cross-validate --field {字段} --values '{JSON}' --unit {单位}`
-     - 三情景估值：`python3 scripts/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}`
+     - 三情景估值：`python3 scripts/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}`（悲观须锚定绝对基本面与同口径历史大底倍数、不随现价漂移；乐观 3 年后隐含收入须核验不超过行业环节 TAM × 合理份额上限的 80%）
      - 将工具输出结果直接嵌入报告中作为验证记录
 
 #### 任务3：行业与竞争分析
 - subject: `分析{行业}行业格局与{公司名}竞争态势`
 - description 包含：
   1. 行业规模与增长：市场规模、增速、渗透率
-  2. 竞争格局：主要对手市场份额、竞争策略对比
+  2. 竞争格局：对多产品线公司按核心产品与细分品类列出主要竞品及市场份额对比表，分析竞争策略对比
   3. 核心竞争者威胁评估：逐个分析主要竞争对手
   4. 各细分赛道格局
   5. 行业趋势：技术变革、政策影响、新进入者
@@ -134,6 +150,7 @@ This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457
 - **财务数据必须来自两个独立来源**，按 `financial-data` Skill 规范执行（美股：macrotrends+stockanalysis；港股：aastocks+macrotrends；A股：东方财富+巨潮资讯；台股：FinMind `scripts/twstock_data.py`+Goodinfo），两源误差>1%须标记
 - 确保数据准确，关键数据标注来源
 - 分析要深入，不流于表面
+- **联网失败禁止伪装**：若 WebSearch 被拦截/不可用，禁止用训练知识冒充联网结果。必须在报告顶部醒目标注「⚠️ 本报告未能联网，基于训练知识（截止日期 X），置信度降级」，并如实告知 team-lead，由其决定是否中止研究
 
 **输出要求**：
 - 报告要详尽，使用Markdown表格呈现关键数据

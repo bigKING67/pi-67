@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `3c235f27a3aa2c4b4afa77587130157a333fc74e`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
@@ -476,7 +476,7 @@ B级瓶颈（有压力）：
 6. **瓶颈有时效性** — 每个瓶颈都会被解除，关键是判断时间窗口
 7. **小市值≠好机会** — 小市值也可能是烂公司，必须过财务质量关
 8. **瓶颈真实≠投资机会** — 一家公司可以坐在最紧的瓶颈上，但如果PS>30x或仍在亏损，当前价格就不是买点。**估值是硬门槛，不可被瓶颈纯正度、信号强度或叙事吸引力覆盖。** 宁可错过一个涨了的瓶颈股，也不要在100倍PS买入一家亏损公司
-9. **遵循CLAUDE.md客观性原则** — 不预设看多，先数据后结论
+9. **遵循 AGENTS.md 客观性原则** — 不预设看多，先数据后结论
 
 ---
 

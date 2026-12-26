@@ -6,7 +6,7 @@ license: MIT (see LICENSE)
 
 ## Shared Pi/Codex adapter note
 
-This Skill is distributed by pi-67 from AI Berkshire commit `bf216491b6c58054457ff8b8b1b43d2085225e58`.
+This Skill is distributed by pi-67 from AI Berkshire commit `3c235f27a3aa2c4b4afa77587130157a333fc74e`.
 
 - Treat `$ARGUMENTS` as the user's request in the current agent thread.
 - Map Claude-only surfaces such as Task, Agent, TeamCreate, TaskCreate, SendMessage, WebSearch, Bash, Read, or Write to capabilities that are actually present in the live host. Never claim a subagent, search, or tool call ran unless it did.
@@ -162,6 +162,9 @@ python3 scripts/financial_rigor.py verify-valuation \
 | FCF Yield | | | |
 
 追加检验（**必须通过工具精确计算，禁止心算**）：
+- **三情景参数上下限校验（跑工具前必做）**：
+  1. **上限防画饼（TAM 约束）**：算出乐观增速 × 3 年后的隐含收入，对照「环节 TAM × 公司合理份额上限」；若超过天花板 80%，必须下调乐观增速或压缩乐观退出 PE。
+  2. **下限防漂移（绝对锚定）**：悲观情景必须锚定绝对盈利/现金流故事及同口径历史大底倍数，禁止使用“比当前 PE 低 N 档”等锚定现价的相对表述。
 ```bash
 python3 scripts/financial_rigor.py three-scenario \
   --price {股价} --eps {EPS} --shares {股本亿} \
